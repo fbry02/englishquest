@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnglishQuest – Learn English Online</title>
+<meta name="description" content="EnglishQuest is a free interactive English learning app: vocabulary, grammar, reading, listening, quizzes and challenges for junior and senior high school students.">
+<meta property="og:title" content="EnglishQuest – Learn English Online">
+<meta property="og:description" content="Vocabulary, grammar, reading, listening and challenges. Learn English. Explore More. Grow Every Day!">
+<meta name="theme-color" content="#0F766E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --primary: #0F766E; --primary-dark: #115E59; --primary-light: #CCFBF1;
+  --accent: #F59E0B; --accent-light: #FEF3C7; --ink: #1F2937; --muted: #6B7280;
+  --border: #D5E8E2; --ok: #15803D; --ok-bg: #DCFCE7; --bad: #B91C1C; --bad-bg: #FEE2E2; --warn-bg: #FEF3C7;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink); font-size: 16px; line-height: 1.5;
+  font-family: "Segoe UI", "Poppins", system-ui, -apple-system, Arial, sans-serif;
+  background: linear-gradient(180deg, #E6F4EF 0%, #F8FBF9 45%, #FFF9EC 100%) fixed;
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 14px 16px 40px; }
+h1, h2, h3, h4 { color: var(--primary-dark); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(120deg, #0F766E 0%, #14A38B 55%, #34D399 100%); color: #fff;
+  padding: 34px 38px; border-radius: 22px; margin: 6px 0 16px; position: relative; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15,118,110,.25);
+}
+.hero::after { content: "🎓"; position: absolute; right: 28px; top: 8px; font-size: 110px; opacity: .18; }
+.hero h1 { color: #fff; font-size: 38px; margin: 0 0 8px; }
+.hero p { color: #ECFDF5; font-size: 18px; margin: 4px 0; }
+.hero-stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.hero-stat { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); border-radius: 14px; padding: 10px 18px; text-align: center; }
+.hero-stat b { display: block; font-size: 24px; color: #fff; }
+.hero-stat span { font-size: 13px; color: #D1FAE5; }
+
+/* Tabs */
+.tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 2px solid var(--border); margin-bottom: 16px; padding-bottom: 0; scrollbar-width: thin; }
+.tab-btn {
+  flex: none; background: none; border: none; border-bottom: 3px solid transparent; cursor: pointer;
+  font: inherit; font-size: 15.5px; font-weight: 600; color: var(--muted); padding: 10px 14px; border-radius: 10px 10px 0 0; white-space: nowrap;
+}
+.tab-btn:hover { color: var(--primary-dark); background: rgba(255,255,255,.6); }
+.tab-btn[aria-selected="true"] { color: var(--primary-dark); background: #fff; border-bottom-color: var(--accent); }
+.panel { display: none; animation: fade .25s ease; }
+.panel.active { display: block; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Page header */
+.page-header { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--border); border-left: 6px solid var(--primary); border-radius: 16px; padding: 16px 20px; margin-bottom: 14px; box-shadow: 0 3px 12px rgba(15,118,110,.08); }
+.page-icon { font-size: 36px; width: 62px; height: 62px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: var(--primary-light); flex: none; }
+.page-header h2 { margin: 0; font-size: 26px; }
+.page-header p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+
+/* Controls */
+.controls { display: flex; gap: 14px; flex-wrap: wrap; align-items: end; margin-bottom: 14px; }
+.field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 220px; }
+.field > label { font-weight: 700; font-size: 14px; color: var(--primary-dark); }
+select {
+  font: inherit; font-size: 16px; padding: 11px 14px; border-radius: 12px; border: 2px solid var(--border); background: #fff; color: var(--ink); cursor: pointer; width: 100%;
+}
+select:hover { border-color: var(--primary); }
+.check { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; padding: 10px 4px; }
+.check input { width: 20px; height: 20px; accent-color: var(--primary); }
+input[type="range"] { width: 100%; accent-color: var(--primary); }
+
+.btn {
+  font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; padding: 12px 20px; border-radius: 12px;
+  border: 2px solid var(--border); background: #fff; color: var(--primary-dark); transition: all .15s;
+}
+.btn:hover:not(:disabled) { border-color: var(--primary); background: #F0FDFA; }
+.btn.primary { background: linear-gradient(135deg, #0F766E, #14A38B); color: #fff; border-color: transparent; font-weight: 700; box-shadow: 0 4px 12px rgba(15,118,110,.3); }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); background: linear-gradient(135deg, #0F766E, #14A38B); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+.btn-row .btn { flex: 1; min-width: 130px; }
+
+/* Home */
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 8px; }
+.feature-btn {
+  text-align: left; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 18px; cursor: pointer; font: inherit;
+  box-shadow: 0 3px 10px rgba(15,118,110,.08); transition: all .2s; color: var(--ink); display: block; width: 100%;
+}
+.feature-btn:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 8px 20px rgba(15,118,110,.18); }
+.feature-btn b { display: block; font-size: 17px; margin-bottom: 4px; }
+.feature-btn span { color: var(--muted); font-size: 14.5px; }
+.step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 10px 0 18px; }
+.step-card, .about-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; }
+.step-card .num { display: inline-flex; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; align-items: center; justify-content: center; margin-bottom: 8px; }
+.step-card h4, .about-card h4 { margin: 0 0 4px; }
+.step-card p, .about-card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 12px 0; }
+.tagline { text-align: center; font-size: 20px; font-weight: 800; color: var(--primary-dark); margin-top: 18px; }
+
+/* Vocabulary */
+.section-head { display: flex; align-items: center; gap: 14px; margin: 6px 0 14px; }
+.section-icon { font-size: 34px; }
+.section-head h3 { margin: 0; font-size: 22px; }
+.section-head p { margin: 0; color: var(--muted); }
+.vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.vocab-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; position: relative; box-shadow: 0 3px 10px rgba(15,118,110,.07); transition: all .2s; }
+.vocab-card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 8px 18px rgba(15,118,110,.15); }
+.vocab-num { position: absolute; top: 10px; right: 14px; font-size: 13px; color: #B6CFC8; font-weight: 700; }
+.vocab-word { font-size: 22px; font-weight: 800; color: var(--primary-dark); }
+.vocab-meaning { font-size: 17px; font-weight: 600; margin: 4px 0 8px; color: #B45309; transition: filter .2s; }
+.vocab-example { font-size: 14.5px; font-style: italic; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 8px; }
+.hide-meaning .vocab-meaning { filter: blur(7px); cursor: pointer; user-select: none; }
+.hide-meaning .vocab-card:hover .vocab-meaning, .hide-meaning .vocab-card:focus-within .vocab-meaning { filter: none; }
+
+/* Prose (grammar) */
+.prose { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 8px 28px 22px; font-size: 16.5px; line-height: 1.75; box-shadow: 0 4px 14px rgba(15,118,110,.06); }
+.prose h2 { margin-top: 18px; font-size: 28px; }
+.prose h3 { margin-top: 22px; font-size: 20px; }
+.prose table { width: 100%; border-collapse: collapse; margin: 12px 0; display: block; overflow-x: auto; }
+.prose th { background: var(--primary); color: #fff; padding: 10px 12px; text-align: left; }
+.prose td { padding: 9px 12px; border: 1px solid var(--border); background: #fff; }
+.prose blockquote { background: var(--accent-light); border-left: 5px solid var(--accent); padding: 10px 16px; border-radius: 8px; margin: 12px 0; }
+.prose ul, .prose ol { padding-left: 24px; }
+
+/* Quiz */
+.status-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px; margin-bottom: 10px; }
+.status-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.status-q { font-weight: 700; color: var(--primary-dark); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 14px; }
+.chip-score { background: var(--accent-light); color: #92400E; }
+.chip-streak { background: #FFEDD5; color: #C2410C; }
+.chip-points { background: var(--primary-light); color: var(--primary-dark); }
+.track { background: #E5EFEB; border-radius: 999px; height: 12px; overflow: hidden; }
+.track.small { height: 9px; }
+.fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0F766E, #34D399); transition: width .4s ease; }
+.fill.gold { background: linear-gradient(90deg, #F59E0B, #FCD34D); }
+.question-card { background: linear-gradient(135deg, #FFFFFF, #F0FDFA); border: 1px solid var(--border); border-radius: 18px; padding: 20px 24px; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(15,118,110,.08); }
+.q-label { color: var(--accent); font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.q-text { font-size: 22px; font-weight: 700; line-height: 1.45; margin-top: 4px; }
+.q-options { display: grid; gap: 8px; margin: 10px 0; }
+.option {
+  display: flex; align-items: center; gap: 12px; text-align: left; font: inherit; font-size: 17px; cursor: pointer; width: 100%;
+  background: #fff; border: 2px solid var(--border); border-radius: 12px; padding: 13px 16px; color: var(--ink); transition: all .15s;
+}
+.option:hover:not(:disabled) { border-color: var(--primary); background: #F0FDFA; }
+.option.selected { border-color: var(--primary); background: var(--primary-light); }
+.option.correct { border-color: #22C55E; background: var(--ok-bg); color: #14532D; font-weight: 700; }
+.option.wrong { border-color: #EF4444; background: var(--bad-bg); color: #7F1D1D; }
+.option:disabled { cursor: default; }
+.opt-key { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--primary-light); color: var(--primary-dark); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
+.option.correct .opt-key { background: #22C55E; color: #fff; }
+.option.wrong .opt-key { background: #EF4444; color: #fff; }
+.feedback { display: flex; gap: 12px; align-items: flex-start; padding: 14px 18px; border-radius: 14px; margin: 8px 0; }
+.feedback.ok { background: var(--ok-bg); border: 1px solid #86EFAC; color: #14532D; }
+.feedback.bad { background: var(--bad-bg); border: 1px solid #FCA5A5; color: #7F1D1D; }
+.feedback.warn { background: var(--warn-bg); border: 1px solid #FCD34D; color: #78350F; }
+.fb-icon { font-size: 22px; }
+.pts { background: #fff; color: var(--ok); font-weight: 800; padding: 2px 10px; border-radius: 999px; margin-left: 6px; }
+.result-card { background: #fff; border: 2px solid var(--primary); border-radius: 22px; padding: 26px 30px; text-align: center; margin: 14px 0; box-shadow: 0 10px 28px rgba(15,118,110,.18); }
+.result-stars { font-size: 38px; }
+.result-card h3 { margin: 4px 0; font-size: 26px; }
+.result-score { font-size: 60px; font-weight: 900; color: var(--primary); line-height: 1.1; }
+.result-score span { font-size: 28px; color: var(--muted); }
+.result-extra { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
+.review { text-align: left; background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 14px; padding: 12px 18px; margin: 12px 0; }
+.review h4 { margin: 0 0 6px; color: #9A3412; }
+.review ul { margin: 0; padding-left: 20px; }
+.ok-review { background: var(--ok-bg); border-color: #86EFAC; color: #14532D; text-align: center; font-weight: 700; }
+.muted { color: var(--muted); font-size: 14.5px; }
+
+/* Reading / Listening / Challenge */
+.two-col { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
+@media (min-width: 900px) { .two-col { grid-template-columns: 1fr 1fr; } }
+.level-badge { display: inline-block; padding: 4px 14px; border-radius: 999px; font-weight: 800; font-size: 13px; }
+.level-beginner { background: #DCFCE7; color: #166534; }
+.level-intermediate { background: #FEF3C7; color: #92400E; }
+.level-advanced { background: #FEE2E2; color: #991B1B; }
+.passage-meta { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14.5px; margin-bottom: 6px; flex-wrap: wrap; }
+.passage-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 22px 26px; box-shadow: 0 4px 14px rgba(15,118,110,.08); }
+.passage-card h3 { margin: 6px 0 12px; font-size: 24px; }
+.passage-card p { font-size: 17.5px; line-height: 1.85; color: #263238; margin: 0 0 12px; }
+details.acc { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 4px 18px; margin: 12px 0; }
+details.acc summary { cursor: pointer; font-weight: 700; padding: 10px 0; color: var(--primary-dark); }
+details.acc table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; }
+details.acc th { background: var(--primary); color: #fff; padding: 8px 12px; text-align: left; }
+details.acc td { padding: 8px 12px; border: 1px solid var(--border); }
+.audio-card { display: flex; gap: 16px; align-items: center; background: linear-gradient(120deg, #FFFFFF, #ECFDF5); border: 1px solid var(--border); border-radius: 18px; padding: 18px 22px; margin: 10px 0; }
+.audio-icon { font-size: 44px; width: 74px; height: 74px; border-radius: 50%; background: var(--primary-light); display: flex; align-items: center; justify-content: center; flex: none; }
+.audio-card h3 { margin: 0 0 4px; }
+.audio-card p { margin: 0; color: var(--muted); }
+#audioStatus { min-height: 24px; font-weight: 700; color: var(--primary-dark); }
+.how-to { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 18px; margin-bottom: 10px; }
+.challenge-info { display: flex; gap: 16px; align-items: center; background: linear-gradient(120deg, #FFFBEB, #FFFFFF); border: 1px solid #FDE68A; border-radius: 18px; padding: 16px 22px; margin: 10px 0; }
+.challenge-icon { font-size: 44px; }
+.challenge-info h3 { margin: 0 0 2px; }
+.challenge-info p { margin: 2px 0; }
+
+/* Progress */
+.level-card { display: flex; gap: 18px; align-items: center; background: linear-gradient(120deg, #0F766E, #14A38B); color: #fff; border-radius: 20px; padding: 20px 26px; margin-bottom: 14px; }
+.level-icon { font-size: 56px; }
+.level-body { flex: 1; }
+.level-label { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; opacity: .85; }
+.level-name { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+.level-hint { font-size: 14px; margin-top: 6px; opacity: .9; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.stat-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 16px; text-align: center; }
+.stat-num { font-size: 34px; font-weight: 900; color: var(--primary-dark); }
+.stat-label { color: var(--muted); font-size: 14px; }
+.stat-card.ok .stat-num { color: var(--ok); }
+.stat-card.bad .stat-num { color: var(--bad); }
+.stat-card.acc .stat-num { color: #B45309; }
+.module-row { display: grid; grid-template-columns: 220px 1fr 120px; gap: 12px; align-items: center; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 16px; margin-bottom: 8px; }
+.module-name { font-weight: 700; }
+.module-score { text-align: right; color: var(--muted); font-weight: 600; }
+.message-card { background: var(--accent-light); border-radius: 14px; padding: 14px 18px; margin-top: 14px; font-weight: 700; color: #92400E; }
+
+footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 30px; }
+
+@media (max-width: 700px) {
+  .hero { padding: 24px 22px; } .hero h1 { font-size: 28px; } .q-text { font-size: 19px; }
+  .module-row { grid-template-columns: 1fr; } .module-score { text-align: left; }
+  .prose { padding: 4px 16px 18px; } .audio-card, .challenge-info { flex-direction: column; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<noscript><p style="padding:20px;text-align:center">Please enable JavaScript to use EnglishQuest.</p></noscript>
+<div class="container">
+
+  <header class="hero" id="hero"></header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="EnglishQuest sections"></nav>
+
+  <main>
+    <!-- HOME -->
+    <section class="panel" id="tab-home" role="tabpanel">
+      <div class="page-header"><div class="page-icon">👋</div><div><h2>Welcome, English Learner!</h2><p>Pick an activity below to start learning.</p></div></div>
+      <div class="feature-grid">
+        <button class="feature-btn" data-go="vocab"><b>📖 Vocabulary Corner</b><span>Learn new words by topic</span></button>
+        <button class="feature-btn" data-go="vquiz"><b>📝 Vocabulary Quiz</b><span>Test the words you know</span></button>
+        <button class="feature-btn" data-go="grammar"><b>🧩 Grammar Zone</b><span>Study tenses &amp; rules</span></button>
+        <button class="feature-btn" data-go="gquiz"><b>✏️ Grammar Quiz</b><span>Practice grammar questions</span></button>
+        <button class="feature-btn" data-go="reading"><b>📚 Reading Room</b><span>Read by your level</span></button>
+        <button class="feature-btn" data-go="listening"><b>🎧 Listening Lab</b><span>Listen and answer</span></button>
+        <button class="feature-btn" data-go="challenge"><b>🏆 English Challenge</b><span>Earn points &amp; ranks</span></button>
+        <button class="feature-btn" data-go="progress"><b>📊 My Progress</b><span>See your learning stats</span></button>
+      </div>
+      <h3>🚀 How to learn with EnglishQuest</h3>
+      <div class="step-grid">
+        <div class="step-card"><div class="num">1</div><h4>Learn</h4><p>Study vocabulary and grammar in the Corner and Zone.</p></div>
+        <div class="step-card"><div class="num">2</div><h4>Practice</h4><p>Read, listen, and answer questions at your own level.</p></div>
+        <div class="step-card"><div class="num">3</div><h4>Challenge</h4><p>Collect points, build streaks, and reach Gold rank.</p></div>
+        <div class="step-card"><div class="num">4</div><h4>Track</h4><p>Check My Progress to level up from Explorer to Master.</p></div>
+      </div>
+    </section>
+
+    <!-- VOCABULARY -->
+    <section class="panel" id="tab-vocab" role="tabpanel">
+      <div class="page-header"><div class="page-icon">📖</div><div><h2>Vocabulary Corner</h2><p>Choose a category and explore English vocabulary.</p></div></div>
+      <div class="controls">
+        <div class="field"><label for="vocabCat">Choose Vocabulary Category</label><select id="vocabCat"></select></div>
+        <label class="check"><input type="checkbox" id="vocabHide"> 🙈 Practice mode (hide meanings, hover or tap to reveal)</label>
+      </div>
+      <div id="vocabOut"></div>
+    </section>
+
+    <!-- VOCAB QUIZ -->
+    <section class="panel" id="tab-vquiz" role="tabpanel">
+      <div class="page-header"><div class="page-icon">📝</div><div><h2>Vocabulary Quiz</h2><p id="vquizSub"></p></div></div>
+      <div id="quiz-vocab"></div>
+    </section>
+
+    <!-- GRAMMAR -->
+    <section class="panel" id="tab-grammar" role="tabpanel">
+      <div class="page-header"><div class="page-icon">🧩</div><div><h2>Grammar Zone</h2><p>Choose a topic to study English grammar.</p></div></div>
+      <div class="controls"><div class="field"><label for="grammarTopic">Choose Grammar Topic</label><select id="grammarTopic"></select></div></div>
+      <article class="prose" id="grammarOut"></article>
+    </section>
+
+    <!-- GRAMMAR QUIZ -->
+    <section class="panel" id="tab-gquiz" role="tabpanel">
+      <div class="page-header"><div class="page-icon">✏️</div><div><h2>Grammar Quiz</h2><p id="gquizSub"></p></div></div>
+      <div id="quiz-grammar"></div>
+    </section>
+
+    <!-- READING -->
+    <section class="panel" id="tab-reading" role="tabpanel">
+      <div class="page-header"><div class="page-icon">📚</div><div><h2>Reading Room</h2><p>Read the passage and answer the questions. Texts get longer and harder by level.</p></div></div>
+      <div class="controls"><div class="field"><label for="readingTitle">Choose Reading Material (Beginner → Advanced)</label><select id="readingTitle"></select></div></div>
+      <div class="two-col">
+        <div>
+          <div id="readingOut"></div>
+          <details class="acc"><summary>🔤 Word Helper (difficult words)</summary><div id="glossaryOut"></div></details>
+        </div>
+        <div id="quiz-reading"></div>
+      </div>
+    </section>
+
+    <!-- LISTENING -->
+    <section class="panel" id="tab-listening" role="tabpanel">
+      <div class="page-header"><div class="page-icon">🎧</div><div><h2>Listening Lab</h2><p>Improve your listening skills through short passages.</p></div></div>
+      <div class="how-to"><b>How to use:</b> 1) Choose a material. 2) Press <b>Play Audio</b>. 3) Listen carefully (replay as many times as you like). 4) Answer the questions. 5) Check your score.</div>
+      <div class="controls"><div class="field"><label for="listenTitle">Choose Listening Material</label><select id="listenTitle"></select></div></div>
+      <div id="listenLevel" class="passage-meta"></div>
+      <div class="audio-card">
+        <div class="audio-icon">🎧</div>
+        <div><h3>Listening Audio</h3><p>Press <b>Play Audio</b> and listen carefully. The audio uses your browser's English voice (works best in Chrome, Edge, or Safari). Make sure your volume is on.</p></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" id="btnPlay">▶️ Play Audio</button>
+        <button class="btn" id="btnPause">⏸️ Pause</button>
+        <button class="btn" id="btnResume">⏯️ Resume</button>
+        <button class="btn" id="btnStop">⏹️ Stop</button>
+      </div>
+      <div class="field" style="max-width:420px"><label for="speed">🐢 Speed (slow → fast): <span id="speedVal">0.85</span>×</label><input type="range" id="speed" min="0.6" max="1.2" step="0.05" value="0.85"></div>
+      <div id="audioStatus" aria-live="polite"></div>
+      <details class="acc"><summary>📜 Transcript (try listening first, then check!)</summary><p id="scriptOut"></p></details>
+      <h3>📝 Comprehension Questions</h3>
+      <div id="quiz-listen"></div>
+    </section>
+
+    <!-- CHALLENGE -->
+    <section class="panel" id="tab-challenge" role="tabpanel">
+      <div class="page-header"><div class="page-icon">🏆</div><div><h2>English Challenge</h2><p>Answer correctly, build a streak, and earn your rank!</p></div></div>
+      <div class="controls"><div class="field"><label for="challengeCat">Choose Your Challenge</label><select id="challengeCat"></select></div></div>
+      <div id="challengeInfo"></div>
+      <div id="quiz-challenge"></div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section class="panel" id="tab-progress" role="tabpanel">
+      <div class="page-header"><div class="page-icon">📊</div><div><h2>My Progress</h2><p>Your personal learning dashboard.</p></div></div>
+      <div id="progressOut"></div>
+      <div class="btn-row"><button class="btn" id="btnReset">🗑️ Reset Progress</button></div>
+      <p class="muted"><b>Note:</b> Your progress is saved in this browser on this device, so it is still here when you come back. Use another browser or device and you will start fresh.</p>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="panel" id="tab-about" role="tabpanel">
+      <div class="page-header"><div class="page-icon">ℹ️</div><div><h2>About EnglishQuest</h2><p>An interactive English learning application for junior and senior high school students.</p></div></div>
+      <div class="about-grid">
+        <div class="about-card"><h4>📖 Vocabulary Corner</h4><p>70 words in 5 categories with examples and a practice mode.</p></div>
+        <div class="about-card"><h4>📝 Vocabulary Quiz</h4><p>20 shuffled questions with instant feedback.</p></div>
+        <div class="about-card"><h4>🧩 Grammar Zone</h4><p>7 topics with formulas, rules, tables, and common mistakes.</p></div>
+        <div class="about-card"><h4>✏️ Grammar Quiz</h4><p>10 questions covering the topics in Grammar Zone.</p></div>
+        <div class="about-card"><h4>📚 Reading Room</h4><p>Beginner, Intermediate, and Advanced texts with a word helper.</p></div>
+        <div class="about-card"><h4>🎧 Listening Lab</h4><p>Audio with speed control and a hidden transcript.</p></div>
+        <div class="about-card"><h4>🏆 English Challenge</h4><p>4 challenges with points, streak bonus, and ranks.</p></div>
+        <div class="about-card"><h4>📊 My Progress</h4><p>Accuracy, XP, level, and results per activity.</p></div>
+      </div>
+      <div class="tagline">Learn English. Explore More. Grow Every Day!</div>
+    </section>
+  </main>
+
+  <footer>EnglishQuest · Free English learning for students</footer>
+</div>
+
+<script>
+"use strict";
+const D = {"vocabulary": {"Animals": [["Cat", "Kucing", "The cat is sleeping."], ["Elephant", "Gajah", "The elephant is very big."], ["Butterfly", "Kupu-kupu", "A butterfly can fly."], ["Rabbit", "Kelinci", "The rabbit eats carrots."], ["Dog", "Anjing", "The dog barks at strangers."], ["Bird", "Burung", "The bird sings in the tree."], ["Fish", "Ikan", "The fish swims in the pond."], ["Horse", "Kuda", "The horse runs very fast."], ["Cow", "Sapi", "The cow gives us milk."], ["Tiger", "Harimau", "The tiger lives in the forest."], ["Monkey", "Monyet", "The monkey likes bananas."], ["Chicken", "Ayam", "The chicken lays an egg."], ["Duck", "Bebek", "The duck swims on the lake."], ["Snake", "Ular", "The snake moves slowly."]], "Food & Drinks": [["Bread", "Roti", "I eat bread for breakfast."], ["Milk", "Susu", "She drinks milk every morning."], ["Vegetables", "Sayuran", "Vegetables are healthy."], ["Juice", "Jus", "He likes orange juice."], ["Rice", "Nasi", "We eat rice every day."], ["Egg", "Telur", "My father fries an egg."], ["Fruit", "Buah", "I eat fruit after lunch."], ["Water", "Air", "Drink enough water every day."], ["Tea", "Teh", "My grandmother drinks tea in the afternoon."], ["Coffee", "Kopi", "My uncle drinks coffee at night."], ["Noodles", "Mi", "I cook noodles for dinner."], ["Cheese", "Keju", "She puts cheese on her sandwich."], ["Sugar", "Gula", "Do not add too much sugar."], ["Salt", "Garam", "The soup needs a little salt."]], "Education": [["Teacher", "Guru", "My teacher is kind."], ["Library", "Perpustakaan", "I read books in the library."], ["Homework", "Pekerjaan rumah", "I do my homework."], ["Notebook", "Buku catatan", "This is my notebook."], ["Student", "Siswa", "Every student must wear a uniform."], ["Classroom", "Ruang kelas", "Our classroom is clean."], ["Lesson", "Pelajaran", "Today's lesson is about animals."], ["Exam", "Ujian", "I study hard for the exam."], ["Pencil", "Pensil", "I write with a pencil."], ["Dictionary", "Kamus", "I use a dictionary to find new words."], ["Subject", "Mata pelajaran", "English is my favorite subject."], ["Schedule", "Jadwal", "Please check the class schedule."], ["Uniform", "Seragam", "We wear a uniform on Monday."], ["Principal", "Kepala sekolah", "The principal gives a speech."]], "Technology": [["Computer", "Komputer", "I use a computer to study."], ["Keyboard", "Papan ketik", "The keyboard is black."], ["Internet", "Internet", "The internet helps us learn."], ["Website", "Situs web", "I visit an English website."], ["Mouse", "Tetikus", "Move the mouse and click the icon."], ["Screen", "Layar", "The screen is too bright."], ["Laptop", "Laptop", "My brother carries his laptop to school."], ["Password", "Kata sandi", "Never share your password."], ["Software", "Perangkat lunak", "This software is free."], ["Download", "Unduh", "I download a video lesson."], ["Battery", "Baterai", "My phone battery is low."], ["Camera", "Kamera", "The camera takes clear photos."], ["Application", "Aplikasi", "This application helps me learn English."], ["Charger", "Pengisi daya", "I forgot my charger at home."]], "Daily Activities": [["Wake up", "Bangun tidur", "I wake up at six."], ["Study", "Belajar", "I study English every day."], ["Cook", "Memasak", "My mother can cook."], ["Exercise", "Berolahraga", "I exercise every morning."], ["Take a bath", "Mandi", "I take a bath before breakfast."], ["Brush teeth", "Menyikat gigi", "I brush my teeth twice a day."], ["Have breakfast", "Sarapan", "We have breakfast at seven."], ["Go to school", "Pergi ke sekolah", "I go to school by bus."], ["Clean the room", "Membersihkan kamar", "I clean the room on Sunday."], ["Wash dishes", "Mencuci piring", "My sister washes the dishes."], ["Go to bed", "Pergi tidur", "I go to bed at nine."], ["Read a book", "Membaca buku", "I read a book before sleeping."], ["Help parents", "Membantu orang tua", "I help my parents at home."], ["Watch TV", "Menonton televisi", "We watch TV together at night."]]}, "categoryIcons": {"Animals": "🐾", "Food & Drinks": "🍎", "Education": "🎓", "Technology": "💻", "Daily Activities": "⏰"}, "grammar": {"Simple Present Tense": "<h2>⏰ Simple Present Tense<\/h2>\n<h3>📌 Kapan digunakan?<\/h3>\n<ol><li><strong>Kebiasaan / rutinitas<\/strong> – <em>I brush my teeth every morning.<\/em><\/li><li><strong>Fakta umum<\/strong> – <em>The sun rises in the east.<\/em><\/li><li><strong>Jadwal tetap<\/strong> – <em>The bus leaves at seven o'clock.<\/em><\/li><li><strong>Perasaan dan keadaan<\/strong> – <em>She likes music. He knows the answer.<\/em><\/li><\/ol>\n<h3>🧩 Pola kalimat<\/h3>\n<table><thead><tr><th>Jenis<\/th><th>Rumus<\/th><th>Contoh<\/th><\/tr><\/thead><tbody><tr><td>Positif (+)<\/td><td>Subject + Verb 1 (s/es)<\/td><td>She studies English every day.<\/td><\/tr><tr><td>Negatif (-)<\/td><td>Subject + do/does + not + Verb 1<\/td><td>He does not like coffee.<\/td><\/tr><tr><td>Tanya (?)<\/td><td>Do/Does + Subject + Verb 1?<\/td><td>Do they play football?<\/td><\/tr><\/tbody><\/table>\n<blockquote><strong>Ingat:<\/strong> <em>does<\/em> dipakai untuk <strong>he, she, it<\/strong>. <em>do<\/em> dipakai untuk <strong>I, you, we, they<\/strong>.<br>Setelah do/does, kata kerja kembali ke bentuk dasar (tanpa -s).<\/blockquote>\n<h3>✍️ Aturan penambahan -s / -es (untuk he, she, it)<\/h3>\n<ul><li>Umumnya tambah <strong>-s<\/strong>: work → works, read → reads<\/li><li>Berakhiran <strong>-s, -sh, -ch, -x, -o<\/strong> tambah <strong>-es<\/strong>: watch → watches, go → goes, wash → washes<\/li><li>Konsonan + <strong>y<\/strong> → <strong>-ies<\/strong>: study → studies, cry → cries<\/li><li>Vokal + <strong>y<\/strong> tambah <strong>-s<\/strong>: play → plays, enjoy → enjoys<\/li><li>Kata khusus: <strong>have → has<\/strong><\/li><\/ul>\n<h3>⏱️ Kata keterangan yang sering muncul<\/h3>\n<p>always (selalu), usually (biasanya), often (sering), sometimes (kadang-kadang), never (tidak pernah), every day (setiap hari), on Sundays (pada hari Minggu).<\/p>\n<h3>⚠️ Kesalahan umum<\/h3>\n<ul><li>❌ She <strong>go<\/strong> to school. → ✅ She <strong>goes<\/strong> to school.<\/li><li>❌ He <strong>doesn't likes<\/strong> tea. → ✅ He <strong>doesn't like<\/strong> tea.<\/li><li>❌ <strong>Does<\/strong> they play? → ✅ <strong>Do<\/strong> they play?<\/li><\/ul>\n<h3>📝 Contoh lainnya<\/h3>\n<ul><li>My father works in a bank.<\/li><li>We do not watch TV in the morning.<\/li><li>Does your sister speak English?<\/li><\/ul>", "Simple Past Tense": "<h2>⏪ Simple Past Tense<\/h2>\n<h3>📌 Kapan digunakan?<\/h3>\n<p>Untuk kegiatan atau kejadian yang <strong>sudah selesai pada masa lampau<\/strong> dan waktunya jelas.<\/p>\n<ul><li><em>I visited my grandmother yesterday.<\/em><\/li><li><em>She watched a movie last night.<\/em><\/li><\/ul>\n<h3>🧩 Pola kalimat<\/h3>\n<table><thead><tr><th>Jenis<\/th><th>Rumus<\/th><th>Contoh<\/th><\/tr><\/thead><tbody><tr><td>Positif (+)<\/td><td>Subject + Verb 2<\/td><td>They played badminton yesterday.<\/td><\/tr><tr><td>Negatif (-)<\/td><td>Subject + did not + Verb 1<\/td><td>She did not eat breakfast.<\/td><\/tr><tr><td>Tanya (?)<\/td><td>Did + Subject + Verb 1?<\/td><td>Did you finish your homework?<\/td><\/tr><\/tbody><\/table>\n<blockquote><strong>Ingat:<\/strong> setelah <strong>did / did not<\/strong>, kata kerja kembali ke <strong>Verb 1<\/strong> (bentuk dasar).<br>❌ <em>She did not <strong>went<\/strong>.<\/em> → ✅ <em>She did not <strong>go<\/strong>.<\/em><\/blockquote>\n<h3>✍️ Regular verbs (beraturan): tambah -ed<\/h3>\n<ul><li>Umumnya + <strong>ed<\/strong>: play → played, visit → visited<\/li><li>Berakhiran <strong>e<\/strong> + <strong>d<\/strong>: live → lived, dance → danced<\/li><li>Konsonan + <strong>y<\/strong> → <strong>ied<\/strong>: study → studied, cry → cried<\/li><li>Satu vokal + satu konsonan, digandakan: stop → stopped, plan → planned<\/li><\/ul>\n<h3>🔁 Irregular verbs (tidak beraturan) yang sering dipakai<\/h3>\n<table><thead><tr><th>Verb 1<\/th><th>Verb 2<\/th><th>Arti<\/th><\/tr><\/thead><tbody><tr><td>go<\/td><td>went<\/td><td>pergi<\/td><\/tr><tr><td>eat<\/td><td>ate<\/td><td>makan<\/td><\/tr><tr><td>see<\/td><td>saw<\/td><td>melihat<\/td><\/tr><tr><td>buy<\/td><td>bought<\/td><td>membeli<\/td><\/tr><tr><td>have<\/td><td>had<\/td><td>memiliki<\/td><\/tr><tr><td>make<\/td><td>made<\/td><td>membuat<\/td><\/tr><tr><td>write<\/td><td>wrote<\/td><td>menulis<\/td><\/tr><tr><td>take<\/td><td>took<\/td><td>mengambil<\/td><\/tr><tr><td>come<\/td><td>came<\/td><td>datang<\/td><\/tr><tr><td>read<\/td><td>read (dibaca \"red\")<\/td><td>membaca<\/td><\/tr><\/tbody><\/table>\n<h3>👤 Kata kerja \"to be\" di masa lampau<\/h3>\n<ul><li>I / he / she / it → <strong>was<\/strong> (She was happy.)<\/li><li>you / we / they → <strong>were<\/strong> (They were at home.)<\/li><li>Negatif: was not (wasn't), were not (weren't).<\/li><\/ul>\n<h3>⏱️ Penanda waktu<\/h3>\n<p>yesterday, last night, last week, last year, two days ago, in 2020, when I was a child.<\/p>\n<h3>⚠️ Kesalahan umum<\/h3>\n<ul><li>❌ I <strong>go<\/strong> to the market yesterday. → ✅ I <strong>went<\/strong> to the market yesterday.<\/li><li>❌ Did she <strong>visited<\/strong> you? → ✅ Did she <strong>visit<\/strong> you?<\/li><\/ul>", "Present Continuous Tense": "<h2>▶️ Present Continuous Tense<\/h2>\n<h3>📌 Kapan digunakan?<\/h3>\n<ol><li>Kegiatan yang <strong>sedang berlangsung sekarang<\/strong> – <em>I am studying English now.<\/em><\/li><li>Kegiatan yang berlangsung <strong>di sekitar waktu ini<\/strong> – <em>She is learning to swim this month.<\/em><\/li><li><strong>Rencana dekat<\/strong> yang sudah pasti – <em>We are visiting Bali tomorrow.<\/em><\/li><\/ol>\n<h3>🧩 Pola kalimat<\/h3>\n<table><thead><tr><th>Jenis<\/th><th>Rumus<\/th><th>Contoh<\/th><\/tr><\/thead><tbody><tr><td>Positif (+)<\/td><td>Subject + am/is/are + Verb-ing<\/td><td>She is reading a book.<\/td><\/tr><tr><td>Negatif (-)<\/td><td>Subject + am/is/are + not + Verb-ing<\/td><td>They are not playing football.<\/td><\/tr><tr><td>Tanya (?)<\/td><td>Am/Is/Are + Subject + Verb-ing?<\/td><td>Are you studying?<\/td><\/tr><\/tbody><\/table>\n<h3>👤 Pilihan am / is / are<\/h3>\n<ul><li><strong>I<\/strong> → <strong>am<\/strong> (I am eating.)<\/li><li><strong>He, She, It<\/strong> → <strong>is<\/strong> (She is cooking.)<\/li><li><strong>You, We, They<\/strong> → <strong>are<\/strong> (They are running.)<\/li><\/ul>\n<h3>✍️ Aturan penulisan -ing<\/h3>\n<ul><li>Umumnya + <strong>ing<\/strong>: read → reading, play → playing<\/li><li>Berakhiran <strong>e<\/strong>, hilangkan e: write → writing, make → making<\/li><li>Satu vokal + satu konsonan, digandakan: run → running, swim → swimming, sit → sitting<\/li><li>Berakhiran <strong>ie<\/strong> → <strong>ying<\/strong>: lie → lying<\/li><\/ul>\n<h3>⏱️ Penanda waktu<\/h3>\n<p>now, right now, at the moment, today, this week, look!, listen!<\/p>\n<h3>🚫 Kata kerja yang jarang dipakai dengan -ing<\/h3>\n<p>like, love, know, want, need, understand, believe.<\/p>\n<ul><li>❌ I am knowing the answer. → ✅ I <strong>know<\/strong> the answer.<\/li><\/ul>\n<h3>⚠️ Kesalahan umum<\/h3>\n<ul><li>❌ She <strong>reading<\/strong> a book. → ✅ She <strong>is reading<\/strong> a book.<\/li><li>❌ They <strong>is<\/strong> playing. → ✅ They <strong>are<\/strong> playing.<\/li><\/ul>", "Simple Future Tense": "<h2>⏩ Simple Future Tense<\/h2>\n<h3>📌 Kapan digunakan?<\/h3>\n<p>Untuk kejadian yang <strong>akan terjadi<\/strong> pada masa depan.<\/p>\n<h3>🧩 Dua bentuk yang sering dipakai<\/h3>\n<table><thead><tr><th>Bentuk<\/th><th>Rumus<\/th><th>Dipakai untuk<\/th><th>Contoh<\/th><\/tr><\/thead><tbody><tr><td><strong>will<\/strong><\/td><td>Subject + will + Verb 1<\/td><td>keputusan spontan, prediksi, janji<\/td><td>I will help you.<\/td><\/tr><tr><td><strong>be going to<\/strong><\/td><td>Subject + am/is/are + going to + Verb 1<\/td><td>rencana yang sudah dibuat<\/td><td>We are going to visit Bali.<\/td><\/tr><\/tbody><\/table>\n<h3>🧩 Pola dengan will<\/h3>\n<ul><li>(+) She <strong>will visit<\/strong> her grandmother tomorrow.<\/li><li>(-) She <strong>will not (won't) visit<\/strong> her grandmother.<\/li><li>(?) <strong>Will<\/strong> she <strong>visit<\/strong> her grandmother?<\/li><\/ul>\n<h3>⏱️ Penanda waktu<\/h3>\n<p>tomorrow, next week, next month, next year, soon, in two days, tonight.<\/p>\n<h3>⚠️ Kesalahan umum<\/h3>\n<ul><li>❌ She will <strong>visits<\/strong> me. → ✅ She will <strong>visit<\/strong> me. (setelah will selalu Verb 1)<\/li><li>❌ I will to go. → ✅ I will go.<\/li><\/ul>", "Parts of Speech": "<h2>🧩 Parts of Speech (Jenis Kata)<\/h2>\n<p>Parts of speech adalah pengelompokan kata berdasarkan <strong>fungsinya dalam kalimat<\/strong>.<\/p>\n<table><thead><tr><th>Jenis kata<\/th><th>Fungsi<\/th><th>Contoh<\/th><th>Dalam kalimat<\/th><\/tr><\/thead><tbody><tr><td><strong>Noun<\/strong> (kata benda)<\/td><td>menamai orang, benda, tempat, ide<\/td><td>book, teacher, Jakarta<\/td><td>The <strong>teacher<\/strong> has a <strong>book<\/strong>.<\/td><\/tr><tr><td><strong>Pronoun<\/strong> (kata ganti)<\/td><td>menggantikan noun<\/td><td>I, you, he, she, it, we, they<\/td><td><strong>She<\/strong> is my sister.<\/td><\/tr><tr><td><strong>Verb<\/strong> (kata kerja)<\/td><td>menyatakan tindakan atau keadaan<\/td><td>read, write, is<\/td><td>I <strong>read<\/strong> every day.<\/td><\/tr><tr><td><strong>Adjective<\/strong> (kata sifat)<\/td><td>menjelaskan noun<\/td><td>beautiful, smart, tall<\/td><td>She is a <strong>smart<\/strong> student.<\/td><\/tr><tr><td><strong>Adverb<\/strong> (kata keterangan)<\/td><td>menjelaskan verb, adjective, atau adverb lain<\/td><td>quickly, slowly, very<\/td><td>He runs <strong>quickly<\/strong>.<\/td><\/tr><tr><td><strong>Preposition<\/strong> (kata depan)<\/td><td>menunjukkan hubungan tempat/waktu<\/td><td>in, on, under, at<\/td><td>The cat is <strong>under<\/strong> the table.<\/td><\/tr><tr><td><strong>Conjunction<\/strong> (kata hubung)<\/td><td>menghubungkan kata/kalimat<\/td><td>and, but, or, because<\/td><td>I was tired <strong>but<\/strong> happy.<\/td><\/tr><tr><td><strong>Interjection<\/strong> (kata seru)<\/td><td>mengungkapkan emosi<\/td><td>wow, oh, oops<\/td><td><strong>Wow<\/strong>, this is amazing!<\/td><\/tr><\/tbody><\/table>\n<h3>🔍 Cara menebak jenis kata<\/h3>\n<ul><li>Bisa didahului <strong>the / a / my<\/strong>? Kemungkinan besar <strong>noun<\/strong>.<\/li><li>Menjelaskan <strong>bagaimana<\/strong> sesuatu dilakukan dan sering berakhiran <strong>-ly<\/strong>? <strong>Adverb<\/strong>.<\/li><li>Berada di depan noun dan menjelaskan sifatnya? <strong>Adjective<\/strong>.<\/li><\/ul>\n<h3>⚠️ Satu kata bisa punya banyak fungsi<\/h3>\n<ul><li><em>I <strong>study<\/strong> English.<\/em> (verb)<\/li><li><em>My <strong>study<\/strong> is long.<\/em> (noun)<\/li><\/ul>", "Subject-Verb Agreement": "<h2>🤝 Subject-Verb Agreement (Kesesuaian Subjek dan Kata Kerja)<\/h2>\n<p>Kata kerja harus <strong>sesuai<\/strong> dengan subjeknya, singular (tunggal) atau plural (jamak).<\/p>\n<h3>📌 Aturan dasar (Simple Present)<\/h3>\n<ul><li><strong>He, She, It<\/strong> + Verb <strong>-s/-es<\/strong> → <em>She likes reading.<\/em><\/li><li><strong>I, You, We, They<\/strong> + Verb 1 → <em>They like reading.<\/em><\/li><\/ul>\n<h3>📌 Aturan penting lainnya<\/h3>\n<table><thead><tr><th>Aturan<\/th><th>Contoh<\/th><\/tr><\/thead><tbody><tr><td>Subjek tunggal berupa nama/benda → verb + s<\/td><td>My mother cooks. / Budi goes to school.<\/td><\/tr><tr><td>Subjek jamak → verb dasar<\/td><td>My parents work. / The students study.<\/td><\/tr><tr><td><strong>Everyone, everybody, someone, nobody<\/strong> dianggap tunggal<\/td><td>Everyone <strong>is<\/strong> happy.<\/td><\/tr><tr><td>Dua subjek dengan <strong>and<\/strong> → jamak<\/td><td>Tom <strong>and<\/strong> Ani <strong>play<\/strong> chess.<\/td><\/tr><tr><td><strong>There is<\/strong> + tunggal / <strong>There are<\/strong> + jamak<\/td><td>There <strong>is<\/strong> a book. / There <strong>are<\/strong> two books.<\/td><\/tr><tr><td>Kata <strong>news, mathematics<\/strong> tampak jamak tetapi tunggal<\/td><td>The news <strong>is<\/strong> good.<\/td><\/tr><\/tbody><\/table>\n<h3>🧩 Kata kerja \"to be\"<\/h3>\n<table><thead><tr><th>Subject<\/th><th>Present<\/th><th>Past<\/th><\/tr><\/thead><tbody><tr><td>I<\/td><td>am<\/td><td>was<\/td><\/tr><tr><td>He / She / It<\/td><td>is<\/td><td>was<\/td><\/tr><tr><td>You / We / They<\/td><td>are<\/td><td>were<\/td><\/tr><\/tbody><\/table>\n<h3>⚠️ Kesalahan umum<\/h3>\n<ul><li>❌ She <strong>go<\/strong> to school. → ✅ She <strong>goes<\/strong> to school.<\/li><li>❌ The children <strong>is<\/strong> happy. → ✅ The children <strong>are<\/strong> happy.<\/li><li>❌ Everyone <strong>are<\/strong> here. → ✅ Everyone <strong>is<\/strong> here.<\/li><\/ul>", "Articles (A, An, The)": "<h2>🔤 Articles (A, An, The)<\/h2>\n<p>Article adalah kata kecil yang berada di depan noun.<\/p>\n<h3>📌 A dan An (belum spesifik, hanya untuk noun tunggal)<\/h3>\n<ul><li><strong>a<\/strong> dipakai sebelum <strong>bunyi konsonan<\/strong>: <em>a book, a teacher, a university<\/em> (dibaca \"yu\").<\/li><li><strong>an<\/strong> dipakai sebelum <strong>bunyi vokal<\/strong> (a, i, u, e, o): <em>an apple, an egg, an hour<\/em> (h tidak dibaca).<\/li><\/ul>\n<h3>📌 The (sudah spesifik / sudah diketahui)<\/h3>\n<ul><li>Benda yang sudah disebut: <em>I have a cat. <strong>The<\/strong> cat is white.<\/em><\/li><li>Hanya ada satu: <em>the sun, the moon, the Internet.<\/em><\/li><li>Diketahui oleh pembicara dan pendengar: <em>Please open <strong>the<\/strong> door.<\/em><\/li><\/ul>\n<h3>🚫 Tidak memakai article<\/h3>\n<ul><li>Noun jamak umum: <em>I like <strong>cats<\/strong>.<\/em><\/li><li>Bahasa dan nama negara umumnya: <em>She speaks English.<\/em><\/li><li>Nama makanan/olahraga umum: <em>We play football.<\/em><\/li><\/ul>\n<h3>⚠️ Kesalahan umum<\/h3>\n<ul><li>❌ I have <strong>a<\/strong> orange. → ✅ I have <strong>an<\/strong> orange.<\/li><li>❌ She is <strong>a<\/strong> honest girl. → ✅ She is <strong>an<\/strong> honest girl.<\/li><\/ul>"}, "vocabQuiz": [{"q": "What is the meaning of 'Library'?", "choices": ["Rumah sakit", "Perpustakaan", "Sekolah", "Pasar"], "answer": "Perpustakaan", "explanation": "Library means perpustakaan.", "keep_order": false}, {"q": "What is the English word for 'Kupu-kupu'?", "choices": ["Butterfly", "Rabbit", "Elephant", "Tiger"], "answer": "Butterfly", "explanation": "Kupu-kupu means butterfly.", "keep_order": false}, {"q": "What does 'Vegetables' mean?", "choices": ["Buah-buahan", "Minuman", "Sayuran", "Makanan"], "answer": "Sayuran", "explanation": "Vegetables means sayuran.", "keep_order": false}, {"q": "What is the meaning of 'Exercise'?", "choices": ["Tidur", "Berolahraga", "Memasak", "Membaca"], "answer": "Berolahraga", "explanation": "Exercise means berolahraga.", "keep_order": false}, {"q": "What does 'Notebook' mean?", "choices": ["Buku catatan", "Papan tulis", "Meja", "Pensil"], "answer": "Buku catatan", "explanation": "Notebook means buku catatan.", "keep_order": false}, {"q": "What does 'Elephant' mean?", "choices": ["Kuda", "Gajah", "Harimau", "Sapi"], "answer": "Gajah", "explanation": "Elephant means gajah.", "keep_order": false}, {"q": "What is the English word for 'Kucing'?", "choices": ["Dog", "Duck", "Cat", "Rabbit"], "answer": "Cat", "explanation": "Kucing means cat.", "keep_order": false}, {"q": "What does 'Teacher' mean?", "choices": ["Siswa", "Guru", "Kepala sekolah", "Penjaga"], "answer": "Guru", "explanation": "Teacher means guru.", "keep_order": false}, {"q": "What is the English phrase for 'Sarapan'?", "choices": ["Have breakfast", "Take a bath", "Go to bed", "Wash dishes"], "answer": "Have breakfast", "explanation": "Sarapan means have breakfast.", "keep_order": false}, {"q": "What does 'Password' mean?", "choices": ["Layar", "Baterai", "Kata sandi", "Kamera"], "answer": "Kata sandi", "explanation": "Password means kata sandi.", "keep_order": false}, {"q": "What is the English word for 'Telur'?", "choices": ["Egg", "Rice", "Cheese", "Salt"], "answer": "Egg", "explanation": "Telur means egg.", "keep_order": false}, {"q": "What does 'Exam' mean?", "choices": ["Jadwal", "Seragam", "Ujian", "Pelajaran"], "answer": "Ujian", "explanation": "Exam means ujian.", "keep_order": false}, {"q": "What does 'Battery' mean?", "choices": ["Baterai", "Aplikasi", "Perangkat lunak", "Tetikus"], "answer": "Baterai", "explanation": "Battery means baterai.", "keep_order": false}, {"q": "What is the English word for 'Kamus'?", "choices": ["Notebook", "Dictionary", "Library", "Schedule"], "answer": "Dictionary", "explanation": "Kamus means dictionary.", "keep_order": false}, {"q": "What does 'Chicken' mean?", "choices": ["Bebek", "Burung", "Ayam", "Ikan"], "answer": "Ayam", "explanation": "Chicken means ayam.", "keep_order": false}, {"q": "What is the English word for 'Garam'?", "choices": ["Sugar", "Salt", "Tea", "Milk"], "answer": "Salt", "explanation": "Garam means salt.", "keep_order": false}, {"q": "What does 'Screen' mean?", "choices": ["Layar", "Papan ketik", "Kamera", "Internet"], "answer": "Layar", "explanation": "Screen means layar.", "keep_order": false}, {"q": "What does 'Study' mean?", "choices": ["Memasak", "Bangun tidur", "Belajar", "Mandi"], "answer": "Belajar", "explanation": "Study means belajar.", "keep_order": false}, {"q": "What does 'Classroom' mean?", "choices": ["Ruang kelas", "Perpustakaan", "Kantin", "Lapangan"], "answer": "Ruang kelas", "explanation": "Classroom means ruang kelas.", "keep_order": false}, {"q": "What is the English word for 'Ular'?", "choices": ["Snake", "Monkey", "Horse", "Cow"], "answer": "Snake", "explanation": "Ular means snake.", "keep_order": false}], "grammarQuiz": [{"q": "She _____ to school every day.", "choices": ["go", "goes", "going", "gone"], "answer": "goes", "explanation": "She is third-person singular, so the verb takes -es in Simple Present.", "keep_order": false}, {"q": "They _____ football yesterday.", "choices": ["play", "plays", "played", "playing"], "answer": "played", "explanation": "Yesterday indicates Simple Past Tense.", "keep_order": false}, {"q": "I _____ studying English now.", "choices": ["am", "is", "are", "be"], "answer": "am", "explanation": "I is followed by am in Present Continuous.", "keep_order": false}, {"q": "Which word is an adjective?", "choices": ["Beautiful", "Run", "Table", "Quickly"], "answer": "Beautiful", "explanation": "Beautiful describes a noun, so it is an adjective.", "keep_order": false}, {"q": "He _____ coffee every morning.", "choices": ["drink", "drinks", "drinking", "drank"], "answer": "drinks", "explanation": "He takes the verb with -s in Simple Present.", "keep_order": false}, {"q": "_____ she study English every day?", "choices": ["Do", "Does", "Is", "Are"], "answer": "Does", "explanation": "Use does with he/she/it in Simple Present questions.", "keep_order": false}, {"q": "We _____ not at home yesterday.", "choices": ["was", "were", "are", "is"], "answer": "were", "explanation": "We uses were in the past tense of 'to be'.", "keep_order": false}, {"q": "She is _____ a letter now.", "choices": ["write", "writes", "writing", "wrote"], "answer": "writing", "explanation": "Present Continuous uses am/is/are + verb-ing.", "keep_order": false}, {"q": "I have _____ orange in my bag.", "choices": ["a", "an", "the", "two"], "answer": "an", "explanation": "Orange begins with a vowel sound, so we use an.", "keep_order": false}, {"q": "Tomorrow, they _____ help us clean the school.", "choices": ["will", "are", "did", "is"], "answer": "will", "explanation": "Will + Verb 1 expresses the future.", "keep_order": false}], "reading": {"The School Garden": {"level": "Beginner", "paragraphs": ["Last Monday, the students of Green School started a gardening project. They planted flowers and vegetables behind their classroom. Their teacher, Mr. David, showed them how to take care of the plants.", "Every morning, the students water the plants before class. They also remove weeds and clean the garden. After two weeks, the flowers began to grow. The students were very excited. They took photos and drew pictures of the plants in their notebooks.", "On Friday, the students gave some vegetables to the school canteen. The cook made a delicious soup for everyone. The students are happy because they can learn about nature and eat fresh food from their own garden."], "glossary": [["project", "proyek"], ["plant (v)", "menanam"], ["take care of", "merawat"], ["weeds", "gulma / rumput liar"], ["excited", "bersemangat"], ["canteen", "kantin"], ["fresh", "segar"]], "questions": [{"q": "When did the students start the gardening project?", "choices": ["Last Monday", "Last Friday", "Last Sunday", "Yesterday"], "answer": "Last Monday", "explanation": "The project started last Monday.", "keep_order": false}, {"q": "Where did they plant the flowers?", "choices": ["Behind the classroom", "In the library", "Near the office", "In the kitchen"], "answer": "Behind the classroom", "explanation": "They planted flowers behind their classroom.", "keep_order": false}, {"q": "What do students do every morning?", "choices": ["Play football", "Water the plants", "Read newspapers", "Clean the library"], "answer": "Water the plants", "explanation": "They water the plants before class.", "keep_order": false}, {"q": "What happened after two weeks?", "choices": ["The flowers began to grow", "The garden was closed", "The plants died", "The teacher left"], "answer": "The flowers began to grow", "explanation": "After two weeks, the flowers began to grow.", "keep_order": false}, {"q": "What did the cook make?", "choices": ["Fried rice", "Delicious soup", "Fruit juice", "A cake"], "answer": "Delicious soup", "explanation": "The cook made a delicious soup for everyone.", "keep_order": false}]}, "The Importance of Reading": {"level": "Intermediate", "paragraphs": ["Reading is an important activity that provides many benefits. It helps people gain knowledge, improve vocabulary, and develop critical thinking skills. Whether we read a novel, a newspaper, or an online article, our brain works actively to understand the message.", "Students who read regularly often understand information better and write more clearly. When they meet new words, they learn how those words are used in sentences. As a result, their vocabulary grows naturally, and they feel more confident when speaking or writing.", "Reading also allows people to explore different cultures and ideas. Through a book, a student in Indonesia can learn about life in Japan or travel to the past without leaving home. Moreover, reading before bedtime can help the mind relax, so many people sleep better.", "To build a reading habit, students can start with topics they enjoy. They should read for about fifteen minutes every day and slowly increase the time. Using a dictionary and writing short notes can also make reading more useful. With patience and practice, reading will become a pleasant daily routine."], "glossary": [["benefit", "manfaat"], ["critical thinking", "berpikir kritis"], ["regularly", "secara teratur"], ["confident", "percaya diri"], ["explore", "menjelajahi"], ["habit", "kebiasaan"], ["relax", "bersantai / rileks"], ["patience", "kesabaran"]], "questions": [{"q": "What is one benefit of reading?", "choices": ["Improving vocabulary", "Reducing knowledge", "Avoiding communication", "Increasing confusion"], "answer": "Improving vocabulary", "explanation": "Reading helps improve vocabulary.", "keep_order": false}, {"q": "What can regular reading help students do?", "choices": ["Forget information", "Understand information better", "Avoid studying", "Stop learning"], "answer": "Understand information better", "explanation": "Regular reading improves understanding.", "keep_order": false}, {"q": "What can people explore through reading?", "choices": ["Different cultures and ideas", "Only mathematics", "Only sports", "Only advertisements"], "answer": "Different cultures and ideas", "explanation": "Reading allows people to explore cultures and ideas.", "keep_order": false}, {"q": "How long should students read every day when they start a habit?", "choices": ["About fifteen minutes", "About five hours", "Only on weekends", "One minute"], "answer": "About fifteen minutes", "explanation": "The passage suggests about fifteen minutes every day.", "keep_order": false}, {"q": "What can reading before bedtime help the mind do?", "choices": ["Relax", "Forget", "Worry", "Argue"], "answer": "Relax", "explanation": "Reading before bedtime can help the mind relax.", "keep_order": false}]}, "Technology in Education": {"level": "Advanced", "paragraphs": ["Technology has transformed the way students access information and participate in learning activities. A few decades ago, learners depended mainly on textbooks and teachers as their primary sources of knowledge. Today, digital platforms, educational applications, and online resources provide opportunities for independent learning that extend far beyond the classroom walls.", "One significant advantage of technology is its flexibility. Students can review a lesson repeatedly, learn at their own pace, and collaborate with peers in different cities or even different countries. Moreover, interactive simulations and videos help clarify abstract concepts that are difficult to explain with words alone. Teachers, in turn, can monitor progress more efficiently and provide personalized feedback.", "However, technology should be used responsibly. The internet contains an overwhelming amount of information, and not all of it is accurate or reliable. Consequently, students need to evaluate information carefully, compare several sources, and avoid spreading misleading content. In addition, constant notifications and social media can become serious distractions that reduce concentration and productivity.", "Experts therefore argue that technology is not a replacement for good teachers but a tool that supports them. When combined with effective teaching methods, clear learning goals, and strong digital literacy, technology can support meaningful learning experiences. Ultimately, the success of educational technology depends less on the devices themselves and more on how wisely people choose to use them."], "glossary": [["transform", "mengubah secara besar-besaran"], ["flexibility", "fleksibilitas"], ["collaborate", "berkolaborasi"], ["abstract", "abstrak"], ["reliable", "dapat diandalkan"], ["evaluate", "menilai / mengevaluasi"], ["distraction", "gangguan"], ["digital literacy", "literasi digital"], ["ultimately", "pada akhirnya"]], "questions": [{"q": "What has technology transformed?", "choices": ["The way students learn", "The school building", "The weather", "The school uniform"], "answer": "The way students learn", "explanation": "Technology has transformed access to information and learning.", "keep_order": false}, {"q": "What should students do when using technology?", "choices": ["Avoid all information", "Evaluate information carefully", "Ignore teachers", "Use it without limits"], "answer": "Evaluate information carefully", "explanation": "Students need to evaluate information carefully.", "keep_order": false}, {"q": "What problem of the internet is mentioned?", "choices": ["Not all information is accurate", "It is always too slow", "It has no information", "It is only for teachers"], "answer": "Not all information is accurate", "explanation": "The internet contains information that is not always accurate or reliable.", "keep_order": false}, {"q": "According to experts, technology is _____.", "choices": ["a tool that supports teachers", "a replacement for teachers", "useless in class", "only for games"], "answer": "a tool that supports teachers", "explanation": "Experts argue technology is a tool that supports good teachers.", "keep_order": false}, {"q": "What does the success of educational technology depend on?", "choices": ["How wisely people use it", "How expensive the devices are", "How many apps are installed", "How big the school is"], "answer": "How wisely people use it", "explanation": "Success depends more on how wisely people use the devices.", "keep_order": false}]}}, "listening": {"A Day at School": {"level": "Beginner", "script": "Hello, my name is Anna. I am a student. I wake up at six o'clock every morning. I have breakfast with my family. Then, I go to school by bus. My favorite subject is English. After school, I do my homework and help my mother in the kitchen.", "questions": [{"q": "What is the speaker's name?", "choices": ["Anna", "Sarah", "Linda", "Maria"], "answer": "Anna", "explanation": "The speaker introduces herself as Anna.", "keep_order": false}, {"q": "What time does Anna wake up?", "choices": ["Five o'clock", "Six o'clock", "Seven o'clock", "Eight o'clock"], "answer": "Six o'clock", "explanation": "Anna wakes up at six o'clock.", "keep_order": true}, {"q": "How does Anna go to school?", "choices": ["By car", "By bicycle", "By bus", "On foot"], "answer": "By bus", "explanation": "Anna goes to school by bus.", "keep_order": false}, {"q": "What is Anna's favorite subject?", "choices": ["Math", "English", "Science", "Art"], "answer": "English", "explanation": "Her favorite subject is English.", "keep_order": false}, {"q": "What does Anna do after school?", "choices": ["Does homework and helps her mother", "Plays football", "Watches TV all day", "Goes to the market"], "answer": "Does homework and helps her mother", "explanation": "She does her homework and helps her mother in the kitchen.", "keep_order": false}]}, "A Visit to the Library": {"level": "Intermediate", "script": "Yesterday, Daniel visited the city library with his friends. They arrived at nine in the morning. Daniel borrowed two science books and one history book. His friends read magazines in the reading area. They stayed there for two hours. Before going home, they thanked the librarian.", "questions": [{"q": "When did Daniel visit the library?", "choices": ["Yesterday", "Last week", "This morning", "Tomorrow"], "answer": "Yesterday", "explanation": "Daniel visited the library yesterday.", "keep_order": false}, {"q": "How many books did Daniel borrow?", "choices": ["One", "Two", "Three", "Four"], "answer": "Three", "explanation": "He borrowed two science books and one history book.", "keep_order": true}, {"q": "What did his friends read?", "choices": ["Newspapers", "Magazines", "Comics", "Dictionaries"], "answer": "Magazines", "explanation": "His friends read magazines.", "keep_order": false}, {"q": "How long did they stay in the library?", "choices": ["One hour", "Two hours", "Three hours", "All day"], "answer": "Two hours", "explanation": "They stayed there for two hours.", "keep_order": true}, {"q": "Who did they thank before going home?", "choices": ["The librarian", "The teacher", "The driver", "The principal"], "answer": "The librarian", "explanation": "They thanked the librarian.", "keep_order": false}]}, "The Importance of Learning Languages": {"level": "Advanced", "script": "Learning a foreign language offers several advantages. It allows individuals to communicate with people from different backgrounds and understand other cultures. Language learning can also improve memory and problem-solving skills. Although the process requires patience and practice, consistent effort can lead to significant progress.", "questions": [{"q": "What is one advantage of learning a foreign language?", "choices": ["Communicating with different people", "Avoiding other cultures", "Reducing memory", "Stopping communication"], "answer": "Communicating with different people", "explanation": "Language learning helps people communicate with others.", "keep_order": false}, {"q": "Which skills can language learning improve?", "choices": ["Memory and problem-solving", "Driving and cooking", "Running and swimming", "Drawing and painting"], "answer": "Memory and problem-solving", "explanation": "It can improve memory and problem-solving skills.", "keep_order": false}, {"q": "What does language learning require?", "choices": ["Patience and practice", "Money only", "Luck only", "No effort"], "answer": "Patience and practice", "explanation": "Language learning requires patience and practice.", "keep_order": false}, {"q": "What can consistent effort lead to?", "choices": ["Significant progress", "Quick failure", "Less knowledge", "No change"], "answer": "Significant progress", "explanation": "Consistent effort can lead to significant progress.", "keep_order": false}, {"q": "What can people understand better by learning a language?", "choices": ["Other cultures", "Only grammar books", "Only music", "Nothing new"], "answer": "Other cultures", "explanation": "They can understand other cultures.", "keep_order": false}]}}, "challenge": {"Vocabulary Challenge": {"icon": "📚", "desc": "Test your knowledge of English words and their meanings.", "questions": [{"q": "Choose the correct meaning of 'Brave'.", "choices": ["Berani", "Malas", "Sedih", "Lelah"], "answer": "Berani", "explanation": "Brave means berani.", "keep_order": false}, {"q": "What is the English word for 'Lingkungan'?", "choices": ["Environment", "Education", "Entertainment", "Experience"], "answer": "Environment", "explanation": "Lingkungan means environment.", "keep_order": false}, {"q": "What does 'Improve' mean?", "choices": ["Menghilangkan", "Meningkatkan", "Melupakan", "Menghentikan"], "answer": "Meningkatkan", "explanation": "Improve means meningkatkan.", "keep_order": false}, {"q": "What does 'Delicious' mean?", "choices": ["Lezat", "Pahit", "Dingin", "Busuk"], "answer": "Lezat", "explanation": "Delicious means lezat.", "keep_order": false}, {"q": "What is the English word for 'Pengalaman'?", "choices": ["Experience", "Exercise", "Example", "Exam"], "answer": "Experience", "explanation": "Pengalaman means experience.", "keep_order": false}, {"q": "What does 'Borrow' mean?", "choices": ["Meminjam", "Membeli", "Menjual", "Mencuri"], "answer": "Meminjam", "explanation": "Borrow means meminjam.", "keep_order": false}, {"q": "What does 'Dangerous' mean?", "choices": ["Berbahaya", "Menarik", "Mudah", "Bersih"], "answer": "Berbahaya", "explanation": "Dangerous means berbahaya.", "keep_order": false}, {"q": "What is the English word for 'Kesehatan'?", "choices": ["Health", "Hospital", "Happy", "Hungry"], "answer": "Health", "explanation": "Kesehatan means health.", "keep_order": false}, {"q": "What does 'Achieve' mean?", "choices": ["Mencapai", "Menjatuhkan", "Menyembunyikan", "Menunda"], "answer": "Mencapai", "explanation": "Achieve means mencapai.", "keep_order": false}, {"q": "What is the English word for 'Persahabatan'?", "choices": ["Friendship", "Family", "Freedom", "Future"], "answer": "Friendship", "explanation": "Persahabatan means friendship.", "keep_order": false}]}, "Grammar Challenge": {"icon": "✏️", "desc": "Choose the correct grammatical form to complete each sentence.", "questions": [{"q": "My mother _____ delicious food.", "choices": ["cook", "cooks", "cooking", "cooked"], "answer": "cooks", "explanation": "My mother is third-person singular, so use cooks.", "keep_order": false}, {"q": "We _____ watching a movie now.", "choices": ["am", "is", "are", "be"], "answer": "are", "explanation": "We is followed by are in Present Continuous.", "keep_order": false}, {"q": "She _____ her homework last night.", "choices": ["finish", "finishes", "finished", "finishing"], "answer": "finished", "explanation": "Last night indicates Simple Past Tense.", "keep_order": false}, {"q": "_____ you like pizza?", "choices": ["Do", "Does", "Is", "Are"], "answer": "Do", "explanation": "Use do with you in Simple Present questions.", "keep_order": false}, {"q": "He did not _____ to school yesterday.", "choices": ["go", "goes", "went", "going"], "answer": "go", "explanation": "After did not, use the base verb (Verb 1).", "keep_order": false}, {"q": "The children _____ in the garden now.", "choices": ["play", "plays", "are playing", "played"], "answer": "are playing", "explanation": "'Now' signals Present Continuous: are + verb-ing.", "keep_order": false}, {"q": "My father _____ to work by car every day.", "choices": ["go", "goes", "going", "went"], "answer": "goes", "explanation": "My father = he, so the verb takes -es.", "keep_order": false}, {"q": "Yesterday, we _____ to the beach.", "choices": ["go", "goes", "went", "gone"], "answer": "went", "explanation": "Went is the Simple Past of go.", "keep_order": false}, {"q": "There _____ many books on the table.", "choices": ["is", "are", "am", "be"], "answer": "are", "explanation": "Many books is plural, so use there are.", "keep_order": false}, {"q": "My brother and I _____ students.", "choices": ["is", "am", "are", "be"], "answer": "are", "explanation": "Two subjects joined by 'and' take are.", "keep_order": false}]}, "Sentence Challenge": {"icon": "🧱", "desc": "Identify the correct English sentence.", "questions": [{"q": "Choose the correct sentence.", "choices": ["She likes reading books.", "She like reading books.", "She liking books read.", "She books reading like."], "answer": "She likes reading books.", "explanation": "The correct sentence uses She + likes + object.", "keep_order": false}, {"q": "Choose the correct sentence.", "choices": ["They is happy.", "They are happy.", "They am happy.", "They be happy."], "answer": "They are happy.", "explanation": "They is followed by are.", "keep_order": false}, {"q": "Choose the correct sentence.", "choices": ["I goes to school.", "I going school.", "I go to school.", "I gone to school."], "answer": "I go to school.", "explanation": "I uses the base verb go in Simple Present.", "keep_order": false}, {"q": "Choose the correct question.", "choices": ["Where does he live?", "Where he lives?", "Where does he lives?", "Where do he live?"], "answer": "Where does he live?", "explanation": "Use does + subject + base verb.", "keep_order": false}, {"q": "Choose the correct sentence.", "choices": ["We are not late.", "We not are late.", "We are no late.", "We does not late."], "answer": "We are not late.", "explanation": "Negative: subject + are + not.", "keep_order": false}, {"q": "Choose the correct sentence.", "choices": ["She did not eat breakfast.", "She did not ate breakfast.", "She not eat breakfast.", "She does not ate breakfast."], "answer": "She did not eat breakfast.", "explanation": "After did not, use Verb 1.", "keep_order": false}, {"q": "Choose the correct sentence.", "choices": ["My sister is washing the dishes.", "My sister washing the dishes.", "My sister is wash the dishes.", "My sister are washing the dishes."], "answer": "My sister is washing the dishes.", "explanation": "Present Continuous: is + verb-ing.", "keep_order": false}, {"q": "Choose the correct sentence.", "choices": ["There are three cats in the garden.", "There is three cats in the garden.", "There are three cat in the garden.", "There three cats are in the garden."], "answer": "There are three cats in the garden.", "explanation": "Plural noun: there are + plural noun.", "keep_order": false}, {"q": "Choose the correct sentence.", "choices": ["I have an umbrella.", "I have a umbrella.", "I has an umbrella.", "I have umbrella an."], "answer": "I have an umbrella.", "explanation": "Umbrella starts with a vowel sound, so use an.", "keep_order": false}, {"q": "Choose the correct sentence.", "choices": ["He doesn't like spicy food.", "He don't like spicy food.", "He doesn't likes spicy food.", "He not like spicy food."], "answer": "He doesn't like spicy food.", "explanation": "He + doesn't + base verb.", "keep_order": false}]}, "Word Power (Synonym & Antonym)": {"icon": "⚡", "desc": "Find words with similar or opposite meanings.", "questions": [{"q": "Choose the synonym (same meaning) of 'big'.", "choices": ["Large", "Tiny", "Thin", "Slow"], "answer": "Large", "explanation": "Big and large have similar meanings.", "keep_order": false}, {"q": "Choose the antonym (opposite) of 'hot'.", "choices": ["Cold", "Warm", "Sunny", "Dry"], "answer": "Cold", "explanation": "Hot is the opposite of cold.", "keep_order": false}, {"q": "Choose the synonym of 'happy'.", "choices": ["Glad", "Angry", "Tired", "Afraid"], "answer": "Glad", "explanation": "Happy and glad have similar meanings.", "keep_order": false}, {"q": "Choose the antonym of 'early'.", "choices": ["Late", "Soon", "Fast", "Quick"], "answer": "Late", "explanation": "Early is the opposite of late.", "keep_order": false}, {"q": "Choose the synonym of 'begin'.", "choices": ["Start", "Finish", "Stop", "Leave"], "answer": "Start", "explanation": "Begin and start have similar meanings.", "keep_order": false}, {"q": "Choose the antonym of 'difficult'.", "choices": ["Easy", "Hard", "Heavy", "Long"], "answer": "Easy", "explanation": "Difficult is the opposite of easy.", "keep_order": false}, {"q": "Choose the synonym of 'quick'.", "choices": ["Fast", "Slow", "Late", "Weak"], "answer": "Fast", "explanation": "Quick and fast have similar meanings.", "keep_order": false}, {"q": "Choose the antonym of 'strong'.", "choices": ["Weak", "Tall", "Brave", "Hungry"], "answer": "Weak", "explanation": "Strong is the opposite of weak.", "keep_order": false}, {"q": "Choose the synonym of 'smart'.", "choices": ["Intelligent", "Lazy", "Quiet", "Careless"], "answer": "Intelligent", "explanation": "Smart and intelligent have similar meanings.", "keep_order": false}, {"q": "Choose the antonym of 'always'.", "choices": ["Never", "Often", "Usually", "Sometimes"], "answer": "Never", "explanation": "Always is the opposite of never.", "keep_order": false}]}}};
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const badge = level => `<span class="level-badge level-${level.toLowerCase()}">${esc(level)}</span>`;
+const fillSelect = (sel, keys, value) => { sel.innerHTML = keys.map(k => `<option value="${esc(k)}"${k === value ? " selected" : ""}>${esc(k)}</option>`).join(""); };
+
+/* ---------- progress (disimpan di browser, tidak hilang saat refresh) ---------- */
+const STORE_KEY = "englishquest_progress";
+const newProgress = () => ({ attempts: 0, correct: 0, by_module: {} });
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) { const p = JSON.parse(raw); if (p && typeof p.attempts === "number" && p.by_module) return p; }
+  } catch (e) { /* storage tidak tersedia */ }
+  return newProgress();
+}
+function saveProgress() { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) {} }
+let progress = loadProgress();
+function recordProgress(module, ok) {
+  progress.attempts++; if (ok) progress.correct++;
+  const m = progress.by_module[module] || [0, 0];
+  m[0]++; if (ok) m[1]++;
+  progress.by_module[module] = m;
+  saveProgress();
+}
+
+const LEVELS = [[0, "Beginner Explorer", "🌱"], [50, "Rising Learner", "🌿"], [150, "Skilled Speaker", "🌳"], [300, "English Master", "🏆"]];
+function progressHTML() {
+  const { attempts, correct } = progress;
+  const wrong = attempts - correct;
+  const acc = attempts ? Math.round(correct / attempts * 100) : 0;
+  const xp = correct * 10;
+  let li = 0; LEVELS.forEach((l, i) => { if (xp >= l[0]) li = i; });
+  const [base, name, icon] = LEVELS[li];
+  let xpPct = 100, hint = "Maximum level reached!";
+  if (li < LEVELS.length - 1) { const next = LEVELS[li + 1][0]; xpPct = Math.round((xp - base) / (next - base) * 100); hint = `${next - xp} XP to the next level`; }
+  const message = !attempts ? "Start your English learning journey! Try a quiz now."
+    : acc >= 80 ? "Excellent work! Keep up the great learning!"
+    : acc >= 60 ? "Good progress! Keep practicing!" : "Keep learning! Every practice helps you improve.";
+  const entries = Object.entries(progress.by_module);
+  const rows = entries.length ? entries.map(([n, [a, c]]) => {
+    const p = a ? Math.round(c / a * 100) : 0;
+    return `<div class="module-row"><div class="module-name">${esc(n)}</div><div class="track small"><div class="fill" style="width:${p}%"></div></div><div class="module-score">${c}/${a} · ${p}%</div></div>`;
+  }).join("") : `<p class="muted">No activity yet. Answer some questions and come back here!</p>`;
+  return `
+  <div class="level-card"><div class="level-icon">${icon}</div><div class="level-body">
+    <div class="level-label">Your level</div><div class="level-name">${name}</div>
+    <div class="track"><div class="fill gold" style="width:${xpPct}%"></div></div>
+    <div class="level-hint">⭐ ${xp} XP · ${hint}</div></div></div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-num">${attempts}</div><div class="stat-label">Total Attempts</div></div>
+    <div class="stat-card ok"><div class="stat-num">${correct}</div><div class="stat-label">Correct</div></div>
+    <div class="stat-card bad"><div class="stat-num">${wrong}</div><div class="stat-label">Incorrect</div></div>
+    <div class="stat-card acc"><div class="stat-num">${acc}%</div><div class="stat-label">Accuracy</div></div>
+  </div>
+  <h3>📈 Progress by Activity</h3>${rows}
+  <div class="message-card">💬 ${message}</div>`;
+}
+function renderProgress() { $("#progressOut").innerHTML = progressHTML(); }
+
+/* ---------- quiz engine ---------- */
+function createQuiz(root, opts) {
+  root.innerHTML = `
+    <div class="status-card q-status"></div>
+    <div class="question-card q-question"></div>
+    <div class="q-options" role="radiogroup" aria-label="Answer choices"></div>
+    <div class="q-feedback" aria-live="polite"></div>
+    <div class="btn-row">
+      <button class="btn primary" data-act="submit">✅ Submit Answer</button>
+      <button class="btn" data-act="next">Next Question ➡️</button>
+      <button class="btn" data-act="restart">🔄 Restart</button>
+    </div>
+    <div class="q-result"></div>`;
+  const el = { status: $(".q-status", root), question: $(".q-question", root), options: $(".q-options", root), feedback: $(".q-feedback", root), result: $(".q-result", root), submit: $('[data-act="submit"]', root), next: $('[data-act="next"]', root) };
+  let s = null, selected = null, lastArg;
+
+  const fb = (kind, body) => `<div class="feedback ${kind}"><span class="fb-icon">${{ ok: "✅", bad: "❌", warn: "⚠️" }[kind]}</span><div>${body}</div></div>`;
+
+  function newSession(bank, module) {
+    let items = bank.map(q => ({ ...q }));
+    if (opts.shuffleQuestions !== false) items = shuffle(items);
+    items.forEach(q => { if (!q.keep_order) q.choices = shuffle(q.choices); });
+    return { bank: items, index: 0, score: 0, answered: false, finished: false, module, challenge: !!opts.challenge, points: 0, streak: 0, bestStreak: 0, missed: [], feedback: "", result: "" };
+  }
+
+  function resultHTML() {
+    const n = s.bank.length, pct = Math.round(s.score / n * 100);
+    const [stars, msg] = pct >= 90 ? ["⭐⭐⭐", "Outstanding! You really know this topic."]
+      : pct >= 70 ? ["⭐⭐", "Great job! Just a little more practice."]
+      : pct >= 40 ? ["⭐", "Good effort! Review the material and try again."]
+      : ["🎯", "Don't give up! Study the material and try again."];
+    let extra = "";
+    if (s.challenge) {
+      const rank = pct >= 90 ? "🥇 Gold Rank" : pct >= 70 ? "🥈 Silver Rank" : pct >= 50 ? "🥉 Bronze Rank" : "🎯 Keep Training";
+      extra = `<div class="result-extra"><span class="chip chip-points">${rank}</span><span class="chip chip-points">🏆 ${s.points} points</span><span class="chip chip-streak">🔥 Best streak: ${s.bestStreak}</span></div>`;
+    }
+    const review = s.missed.length
+      ? `<div class="review"><h4>📝 Review these questions</h4><ul>${s.missed.map(([q, a]) => `<li>${esc(q)} → <b>${esc(a)}</b></li>`).join("")}</ul></div>`
+      : `<div class="review ok-review">🎉 Perfect! No mistakes to review.</div>`;
+    return `<div class="result-card"><div class="result-stars">${stars}</div><h3>Quiz Completed!</h3>
+      <div class="result-score">${s.score}<span>/${n}</span></div><div>Final result: <b>${pct}/100</b></div>
+      <p>${msg}</p>${extra}${review}<p class="muted">Press <b>Restart</b> to try again with shuffled questions.</p></div>`;
+  }
+
+  function render() {
+    const n = s.bank.length, q = s.bank[s.index];
+    const done = s.index + (s.answered ? 1 : 0), pct = Math.round(done / n * 100);
+    let chips = `<span class="chip chip-score">⭐ Score: ${s.score}/${n}</span>`;
+    if (s.challenge) chips += `<span class="chip chip-streak">🔥 Streak: ${s.streak}</span><span class="chip chip-points">🏆 ${s.points} pts</span>`;
+    el.status.innerHTML = `<div class="status-top"><span class="status-q">Question ${Math.min(s.index + 1, n)} of ${n}</span><div class="chips">${chips}</div></div><div class="track"><div class="fill" style="width:${pct}%"></div></div>`;
+    el.question.innerHTML = `<div class="q-label">Question ${s.index + 1}</div><div class="q-text">${esc(q.q)}</div>`;
+    el.options.innerHTML = q.choices.map((c, i) => {
+      let cls = "option";
+      if (s.answered) { if (c === q.answer) cls += " correct"; else if (c === selected) cls += " wrong"; }
+      else if (c === selected) cls += " selected";
+      return `<button type="button" class="${cls}" role="radio" aria-checked="${c === selected}" data-i="${i}"${s.answered ? " disabled" : ""}><span class="opt-key">${String.fromCharCode(65 + i)}</span><span>${esc(c)}</span></button>`;
+    }).join("");
+    el.feedback.innerHTML = s.feedback;
+    el.result.innerHTML = s.result;
+    el.submit.disabled = s.answered || s.finished;
+    el.next.disabled = !s.answered || s.finished;
+  }
+
+  function warn(msg) { s.feedback = fb("warn", msg); render(); }
+
+  function submit() {
+    if (s.finished) return warn("This quiz is finished. Press Restart to play again.");
+    if (s.answered) return warn("You already answered. Click <b>Next Question</b>.");
+    if (selected === null) return warn("Please select an answer first.");
+    const q = s.bank[s.index], ok = selected === q.answer;
+    s.answered = true;
+    if (ok) {
+      s.score++; s.streak++; s.bestStreak = Math.max(s.bestStreak, s.streak);
+      let body = `<b>Correct! Well done!</b><br>${esc(q.explanation)}`;
+      if (s.challenge) { const pts = 10 + Math.min(s.streak - 1, 4) * 2; s.points += pts; body += ` <span class="pts">+${pts} pts</span>`; }
+      s.feedback = fb("ok", body);
+    } else {
+      s.streak = 0; s.missed.push([q.q, q.answer]);
+      s.feedback = fb("bad", `<b>Not quite.</b> The correct answer is <b>${esc(q.answer)}</b>.<br>${esc(q.explanation)}`);
+    }
+    s.result = "";
+    if (s.index === s.bank.length - 1) { s.finished = true; s.result = resultHTML(); }
+    recordProgress(s.module, ok);
+    render();
+  }
+
+  function next() {
+    if (s.finished) return render();
+    if (!s.answered) return warn("Please answer this question first.");
+    s.index++; s.answered = false; s.feedback = ""; selected = null;
+    render();
+    el.question.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function start(arg) {
+    lastArg = arg;
+    const bank = opts.getBank(arg);
+    const module = typeof opts.module === "function" ? opts.module(arg) : opts.module;
+    s = newSession(bank, module); selected = null; render();
+  }
+
+  el.options.addEventListener("click", e => {
+    const b = e.target.closest(".option"); if (!b || s.answered) return;
+    const i = Number(b.dataset.i); selected = s.bank[s.index].choices[i]; render();
+    const again = $(`.option[data-i="${i}"]`, el.options); if (again) again.focus();
+  });
+  root.addEventListener("click", e => {
+    const a = e.target.closest("[data-act]"); if (!a) return;
+    if (a.dataset.act === "submit") submit();
+    else if (a.dataset.act === "next") next();
+    else if (a.dataset.act === "restart") start(lastArg);
+  });
+  return { start };
+}
+
+/* ---------- tabs ---------- */
+const TABS = [["home", "🏠 Home"], ["vocab", "📖 Vocabulary"], ["vquiz", "📝 Vocab Quiz"], ["grammar", "🧩 Grammar"], ["gquiz", "✏️ Grammar Quiz"], ["reading", "📚 Reading"], ["listening", "🎧 Listening"], ["challenge", "🏆 Challenge"], ["progress", "📊 My Progress"], ["about", "ℹ️ About"]];
+$("#tabs").innerHTML = TABS.map(([id, label]) => `<button class="tab-btn" role="tab" id="tabbtn-${id}" data-tab="${id}" aria-controls="tab-${id}">${label}</button>`).join("");
+let currentTab = null;
+function showTab(id, updateHash = true) {
+  if (!TABS.some(t => t[0] === id)) id = "home";
+  if (currentTab === "listening" && id !== "listening") stopAudio();
+  currentTab = id;
+  $$(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + id));
+  $$(".tab-btn").forEach(b => { const on = b.dataset.tab === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on) b.scrollIntoView({ block: "nearest", inline: "center" }); });
+  if (id === "progress") renderProgress();
+  if (updateHash) { try { history.replaceState(null, "", "#" + id); } catch (e) { location.hash = id; } }
+  window.scrollTo({ top: 0 });
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-tab],[data-go]"); if (!t) return;
+  showTab(t.dataset.tab || t.dataset.go);
+});
+$("#tabs").addEventListener("keydown", e => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const ids = TABS.map(t => t[0]); let i = ids.indexOf(currentTab);
+  i = (i + (e.key === "ArrowRight" ? 1 : -1) + ids.length) % ids.length; showTab(ids[i]); $("#tabbtn-" + ids[i]).focus();
+});
+window.addEventListener("hashchange", () => showTab(location.hash.slice(1), false));
+
+/* ---------- hero ---------- */
+const totalWords = Object.values(D.vocabulary).reduce((a, v) => a + v.length, 0);
+const totalQuestions = D.vocabQuiz.length + D.grammarQuiz.length
+  + Object.values(D.reading).reduce((a, v) => a + v.questions.length, 0)
+  + Object.values(D.listening).reduce((a, v) => a + v.questions.length, 0)
+  + Object.values(D.challenge).reduce((a, v) => a + v.questions.length, 0);
+$("#hero").innerHTML = `<h1>🎓 EnglishQuest</h1><p>Explore English, improve your skills, and enjoy learning.</p><p>Your English learning journey starts here.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><b>${totalWords}</b><span>Vocabulary words</span></div>
+    <div class="hero-stat"><b>${Object.keys(D.grammar).length}</b><span>Grammar topics</span></div>
+    <div class="hero-stat"><b>${Object.keys(D.reading).length}</b><span>Reading texts</span></div>
+    <div class="hero-stat"><b>${Object.keys(D.listening).length}</b><span>Listening audio</span></div>
+    <div class="hero-stat"><b>${totalQuestions}</b><span>Practice questions</span></div></div>`;
+$("#vquizSub").textContent = `${D.vocabQuiz.length} questions to test your vocabulary.`;
+$("#gquizSub").textContent = `${D.grammarQuiz.length} questions to practice your grammar.`;
+
+/* ---------- vocabulary ---------- */
+function renderVocab() {
+  const cat = $("#vocabCat").value, hide = $("#vocabHide").checked, words = D.vocabulary[cat];
+  const cards = words.map(([w, m, e], i) => `<div class="vocab-card" tabindex="0"><div class="vocab-num">${String(i + 1).padStart(2, "0")}</div><div class="vocab-word">${esc(w)}</div><div class="vocab-meaning">🇮🇩 ${esc(m)}</div><div class="vocab-example">“${esc(e)}”</div></div>`).join("");
+  $("#vocabOut").innerHTML = `<div class="section-head"><span class="section-icon">${D.categoryIcons[cat] || "📘"}</span><div><h3>${esc(cat)}</h3><p>${words.length} words in this category</p></div></div><div class="vocab-grid${hide ? " hide-meaning" : ""}">${cards}</div>`;
+}
+fillSelect($("#vocabCat"), Object.keys(D.vocabulary), "Animals");
+$("#vocabCat").addEventListener("change", renderVocab);
+$("#vocabHide").addEventListener("change", renderVocab);
+renderVocab();
+
+/* ---------- grammar ---------- */
+fillSelect($("#grammarTopic"), Object.keys(D.grammar), "Simple Present Tense");
+const renderGrammar = () => { $("#grammarOut").innerHTML = D.grammar[$("#grammarTopic").value]; };
+$("#grammarTopic").addEventListener("change", () => { renderGrammar(); $("#grammarOut").scrollIntoView({ block: "nearest" }); });
+renderGrammar();
+
+/* ---------- quizzes ---------- */
+const vocabQuiz = createQuiz($("#quiz-vocab"), { module: "Vocabulary Quiz", getBank: () => D.vocabQuiz });
+const grammarQuiz = createQuiz($("#quiz-grammar"), { module: "Grammar Quiz", getBank: () => D.grammarQuiz });
+vocabQuiz.start(); grammarQuiz.start();
+
+/* ---------- reading ---------- */
+const readingQuiz = createQuiz($("#quiz-reading"), { module: "Reading Room", getBank: t => D.reading[t].questions, shuffleQuestions: false });
+fillSelect($("#readingTitle"), Object.keys(D.reading), "The School Garden");
+function renderReading() {
+  const t = $("#readingTitle").value, d = D.reading[t];
+  const words = d.paragraphs.reduce((a, p) => a + p.split(/\s+/).length, 0);
+  $("#readingOut").innerHTML = `<div class="passage-card"><div class="passage-meta">${badge(d.level)}<span>📖 ${words} words</span></div><h3>${esc(t)}</h3>${d.paragraphs.map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
+  $("#glossaryOut").innerHTML = `<table><thead><tr><th>Word</th><th>Arti</th></tr></thead><tbody>${d.glossary.map(([w, m]) => `<tr><td><b>${esc(w)}</b></td><td>${esc(m)}</td></tr>`).join("")}</tbody></table>`;
+  readingQuiz.start(t);
+}
+$("#readingTitle").addEventListener("change", renderReading);
+renderReading();
+
+/* ---------- listening (Web Speech API) ---------- */
+const hasSpeech = "speechSynthesis" in window;
+let speakToken = 0;
+function setStatus(t) { $("#audioStatus").textContent = t; }
+function stopAudio() { speakToken++; if (hasSpeech) window.speechSynthesis.cancel(); setStatus(""); }
+function playAudio() {
+  if (!hasSpeech) { setStatus("⚠️ Your browser does not support audio. Please use Chrome, Edge, or Safari, or read the transcript."); return; }
+  const synth = window.speechSynthesis;
+  synth.cancel();
+  const token = ++speakToken;
+  const text = D.listening[$("#listenTitle").value].script;
+  const rate = parseFloat($("#speed").value) || 0.85;
+  let started = false;
+  const go = () => {
+    if (started || token !== speakToken) return; started = true;
+    const voices = synth.getVoices();
+    const voice = voices.find(v => v.lang === "en-US") || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+    const sentences = (text.match(/[^.!?]+[.!?]*/g) || [text]).map(x => x.trim()).filter(Boolean);
+    sentences.forEach((sentence, i) => {
+      const u = new SpeechSynthesisUtterance(sentence);
+      u.lang = "en-US"; u.rate = rate; if (voice) u.voice = voice;
+      if (i === 0) u.onstart = () => { if (token === speakToken) setStatus("🔊 Playing…"); };
+      if (i === sentences.length - 1) u.onend = () => { if (token === speakToken) setStatus("✅ Finished. Press Play to listen again."); };
+      u.onerror = ev => { if (token === speakToken && ev.error !== "canceled" && ev.error !== "interrupted") setStatus("⚠️ Audio error. Check your volume or try another browser."); };
+      synth.speak(u);
+    });
+  };
+  setTimeout(() => {
+    if (synth.getVoices().length === 0) { synth.onvoiceschanged = () => { synth.onvoiceschanged = null; go(); }; setTimeout(go, 600); }
+    else go();
+  }, 150);
+}
+const listeningQuiz = createQuiz($("#quiz-listen"), { module: "Listening Lab", getBank: t => D.listening[t].questions, shuffleQuestions: false });
+fillSelect($("#listenTitle"), Object.keys(D.listening), "A Day at School");
+function renderListening() {
+  const t = $("#listenTitle").value, d = D.listening[t];
+  stopAudio();
+  $("#listenLevel").innerHTML = `${badge(d.level)}<span>🎧 ${d.script.split(/\s+/).length} words · ${d.questions.length} questions</span>`;
+  $("#scriptOut").textContent = d.script;
+  listeningQuiz.start(t);
+}
+$("#listenTitle").addEventListener("change", renderListening);
+$("#btnPlay").addEventListener("click", playAudio);
+$("#btnPause").addEventListener("click", () => { if (hasSpeech) { window.speechSynthesis.pause(); setStatus("⏸️ Paused"); } });
+$("#btnResume").addEventListener("click", () => { if (hasSpeech) { window.speechSynthesis.resume(); setStatus("🔊 Playing…"); } });
+$("#btnStop").addEventListener("click", stopAudio);
+$("#speed").addEventListener("input", e => { $("#speedVal").textContent = Number(e.target.value).toFixed(2).replace(/0$/, ""); });
+window.addEventListener("beforeunload", () => { if (hasSpeech) window.speechSynthesis.cancel(); });
+renderListening();
+
+/* ---------- challenge ---------- */
+const challengeQuiz = createQuiz($("#quiz-challenge"), { module: c => c, getBank: c => D.challenge[c].questions, challenge: true });
+fillSelect($("#challengeCat"), Object.keys(D.challenge), "Vocabulary Challenge");
+function renderChallenge() {
+  const c = $("#challengeCat").value, d = D.challenge[c];
+  $("#challengeInfo").innerHTML = `<div class="challenge-info"><div class="challenge-icon">${d.icon}</div><div><h3>${esc(c)}</h3><p>${esc(d.desc)}</p><p class="muted">${d.questions.length} questions · +10 points per correct answer · build a streak for bonus points!</p></div></div>`;
+  challengeQuiz.start(c);
+}
+$("#challengeCat").addEventListener("change", renderChallenge);
+renderChallenge();
+
+/* ---------- progress reset ---------- */
+$("#btnReset").addEventListener("click", () => {
+  if (!confirm("Reset all your progress? This cannot be undone.")) return;
+  progress = newProgress(); saveProgress(); renderProgress();
+});
+
+/* ---------- start ---------- */
+showTab(location.hash.slice(1) || "home", false);
+</script>
+</body>
+</html>

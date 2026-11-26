@@ -1,29 +1,29 @@
-# EnglishQuest – Pilihan A (Gradio / Python)
+# EnglishQuest
 
-Aplikasi belajar bahasa Inggris untuk siswa SMP dan SMA, dibuat dengan Python + Gradio.
+Aplikasi belajar bahasa Inggris interaktif untuk siswa SMP dan SMA:
+Vocabulary, Grammar, Reading, Listening, Challenge, dan My Progress.
 
-## Isi folder
-- `app.py` – aplikasi
-- `requirements.txt` – daftar paket
+Repository ini menyimpan **dua versi** dengan isi yang sama:
 
-## Jalankan di komputer sendiri
+| File | Versi | Fungsi |
+|---|---|---|
+| `index.html` | Situs statis | Versi publik. Dibuka lewat GitHub Pages, tanpa server dan tanpa biaya |
+| `app.py` + `requirements.txt` | Python + Gradio | Arsip / versi lokal. Dijalankan di komputer sendiri |
+
+## Membuka versi publik (GitHub Pages)
+1. Settings → Pages
+2. Source: **Deploy from a branch**
+3. Branch: `main`, folder: `/ (root)` → **Save**
+4. Tunggu 1–2 menit. Alamat: `https://NAMA-GITHUB.github.io/NAMA-REPOSITORY/`
+
+## Menjalankan versi Gradio di komputer
 ```bash
 pip install -r requirements.txt
 python app.py
 ```
 Buka http://127.0.0.1:7860
 
-## Deploy gratis di Render
-1. Unggah folder ini ke repository GitHub (Public).
-2. Di render.com: New → Web Service → pilih repository.
-3. Isi pengaturan:
-   - Runtime: Python 3
-   - Build Command: `pip install -r requirements.txt`
-   - Start Command: `python app.py`
-   - Instance Type: Free
-   - Environment Variable: `PYTHON_VERSION` = `3.11.9`
-4. Klik Deploy.
-
-Catatan: layanan gratis Render tidur setelah 15 menit tanpa pengunjung dan
-butuh sekitar satu menit untuk bangun lagi. Progress siswa tersimpan di browser,
-jadi tidak hilang.
+## Catatan
+- Progress siswa tersimpan di browser masing-masing (tidak hilang saat halaman di-refresh).
+- Jika isi materi diubah, ubah di `app.py` lalu minta versi `index.html` yang baru dibuat ulang,
+  agar kedua versi tetap sama.
